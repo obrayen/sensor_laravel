@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Sensor</title>
 
-    <!-- Bootstrap CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
@@ -30,6 +29,7 @@
                 <tr>
                     <th>Nama Sensor</th>
                     <th>Data</th>
+                    <th>Aksi</th>
                 </tr>
             </thead>
 
@@ -38,10 +38,26 @@
                     <tr>
                         <td>{{ $sensor->name }}</td>
                         <td>{{ $sensor->value }}</td>
+
+                        <td>
+                            <a href="/sensor/{{ $sensor->id }}/edit" class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <form action="/sensor/{{ $sensor->id }}" method="POST" style="display:inline;">
+                                @csrf
+                                @method('DELETE')
+
+                                <button class="btn btn-danger btn-sm" onclick="return confirm('Yakin mau hapus data?')">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
                     </tr>
+
                 @empty
                     <tr>
-                        <td colspan="2" class="text-center text-muted">
+                        <td colspan="3" class="text-center text-muted">
                             Belum ada data sensor
                         </td>
                     </tr>

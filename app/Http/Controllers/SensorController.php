@@ -13,6 +13,7 @@ class SensorController extends Controller
         return view('sensor.index', compact('sensors'));
     }
 
+
     public function create()
     {
         return view('sensor.create');
@@ -29,6 +30,34 @@ class SensorController extends Controller
             'name' => $request->name,
             'value' => $request->value,
         ]);
+
+        return redirect('/sensor');
+    }
+
+    public function edit($id)
+    {
+        $sensor = Sensor::findOrFail($id);
+        return view('sensor.edit', compact('sensor'));
+    }
+
+
+    public function update(Request $request, $id)
+    {
+        $sensor = Sensor::findOrFail($id);
+
+        $sensor->update([
+            'name' => $request->name,
+            'value' => $request->value
+        ]);
+
+        return redirect('/sensor');
+    }
+
+
+    public function destroy($id)
+    {
+        $sensor = Sensor::findOrFail($id);
+        $sensor->delete();
 
         return redirect('/sensor');
     }
