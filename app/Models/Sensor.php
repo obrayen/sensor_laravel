@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Sensor extends Model
 {
     use HasFactory;
+    
     protected $fillable = ['name', 'value'];
 
 }

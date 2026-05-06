@@ -13,7 +13,7 @@
 
     <nav class="navbar navbar-expand-lg bg-white shadow-sm">
         <div class="container">
-            <a class="navbar-brand" href="/sensor">Sensor</a>
+            <a class="navbar-brand" href="/sensor/create">Sensor</a>
             <a class="nav-link" href="/sensor">Home</a>
         </div>
     </nav>
@@ -33,7 +33,7 @@
                 </tr>
             </thead>
 
-            <tbody>
+            <body>
                 @forelse ($sensors as $sensor)
                     <tr>
                         <td>{{ $sensor->name }}</td>

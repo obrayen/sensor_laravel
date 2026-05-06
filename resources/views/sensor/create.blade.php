@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -14,7 +14,7 @@
 
     <nav class="navbar navbar-expand-lg bg-white shadow-sm">
         <div class="container">
-            <a class="navbar-brand" href="/sensor">Sensor</a>
+            <a class="navbar-brand" href="/sensor/create">Sensor</a>
             <a class="nav-link" href="/sensor">Home</a>
         </div>
     </nav>
@@ -33,14 +33,14 @@
             </div>
         @endif
 
-        <form action="{{ url('/sensor') }}" method="POST">
+        <form action="{{ url('/sensor') }}" method="POST"> 
             @csrf
 
             <div class="mb-3">
                 <label class="form-label">Nama Sensor</label>
                 <input type="text" name="name" class="form-control" value="{{ old('name') }}"
                     placeholder="Nama Sensor" required>
-            </div>
+            </div> 
 
             <div class="mb-3">
                 <label class="form-label">Data</label>
